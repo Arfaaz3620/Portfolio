@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>City of Plans – Arfaaz Mujawar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cinematic portfolio of Planning Engineer Arfaaz Mujawar – a journey through cities, projects, and time." />
+  <style>
+    :root {
+      --bg: #020712;
+      --bg-alt: #050a18;
+      --accent: #f0b443;
+      --accent-soft: rgba(240, 180, 67, 0.12);
+      --text: #f5f7fb;
+      --muted: #9da4c2;
+      --line: rgba(255, 255, 255, 0.12);
+      --city-glow: #38bdf8;
+      --card-bg: rgba(10, 16, 35, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #081027 0%, #02040a 45%, #000 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Global layout */
+
+    .page {
+      min-height: 100vh;
+      position: relative;
+      color: var(--text);
+    }
+
+    .section {
+      min-height: 100vh;
+      padding: 90px 8vw 80px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .section-inner {
+      width: 100%;
+      max-width: 1200px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top navigation */
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2, 7, 18, 0.92), rgba(2, 7, 18, 0.6));
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 8vw;
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent) 0, #8b5cf6 45%, transparent 80%);
+      box-shadow: 0 0 12px rgba(240, 180, 67, 0.75);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--accent), var(--city-glow));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Cinematic background elements */
+
+    .city-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .city-grid-line {
+      position: absolute;
+      background: radial-gradient(circle, rgba(148, 163, 255, 0.3), transparent 70%);
+      filter: blur(18px);
+    }
+
+    .city-grid-line.h {
+      width: 140%;
+      height: 2px;
+      left: -20%;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), transparent);
+      animation: sweepH 16s linear infinite;
+    }
+
+    .city-grid-line.v {
+      width: 2px;
+      height: 150%;
+      top: -25%;
+      background: linear-gradient(180deg, transparent, rgba(129, 140, 248, 0.4), transparent);
+      animation: sweepV 22s linear infinite;
+    }
+
+    @keyframes sweepH {
+      0% { top: 10%; }
+      50% { top: 80%; }
+      100% { top: 10%; }
+    }
+
+    @keyframes sweepV {
+      0% { left: 10%; }
+      50% { left: 85%; }
+      100% { left: 10%; }
+    }
+
+    .city-orbit {
+      position: fixed;
+      width: 650px;
+      height: 650px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 255, 0.18);
+      top: 60%;
+      left: -6%;
+      transform: translateY(-50%);
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .city-orbit::before {
+      content: "";
+      position: absolute;
+      inset: 35%;
+      border-radius: inherit;
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.65);
+      filter: blur(8px);
+    }
+
+    .city-pulse {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 999px;
+      top: 18%;
+      right: 12%;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(240, 180, 67, 0.35), transparent 70%),
+        radial-gradient(circle at 70% 80%, rgba(56, 189, 248, 0.4), transparent 65%);
+      filter: blur(18px);
+      opacity: 0.45;
+    }
+
+    /* Hero section */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-kicker-line {
+      flex: 0 0 34px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(148, 163, 255, 0.5), transparent);
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 5vw, 46px);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, var(--accent), #38bdf8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 255, 0.4);
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      position: relative;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #020617;
+      cursor: pointer;
+      overflow: hidden;
+      background: radial-gradient(circle at 0 0, #fef3c7, #fbbf24);
+      box-shadow:
+        0 0 14px rgba(248, 250, 252, 0.6),
+        0 0 55px rgba(234, 179, 8, 0.65);
+    }
+
+    .btn-primary span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(248, 250, 252, 0.4), transparent, rgba(248, 250, 252, 0.4));
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(100%);
+    }
+
+    .btn-ghost {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 255, 0.5);
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.75));
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ghost-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--city-glow), transparent 70%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+
+    .hero-meta {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .meta-value {
+      font-size: 12px;
+    }
+
+    /* Hero city map */
+
+    .hero-visual {
+      position: relative;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .city-core {
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 10%, rgba(248, 250, 252, 0.9), transparent 65%),
+        radial-gradient(circle at 70% 80%, rgba(96, 165, 250, 0.9), transparent 65%);
+      box-shadow:
+        0 0 80px rgba(248, 250, 252, 0.7),
+        0 0 140px rgba(56, 189, 248, 0.75);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .city-core-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.5) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.6) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.5;
+      mix-blend-mode: soft-light;
+    }
+
+    .city-core-orbit {
+      position: absolute;
+      inset: 18%;
+      border-radius: inherit;
+      border: 1px solid rgba(15, 23, 42, 0.4);
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.8) inset;
+    }
+
+    .city-node {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fefce8, #facc15);
+      box-shadow:
+        0 0 20px rgba(250, 204, 21, 0.9),
+        0 0 40px rgba(250, 250, 250, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0;
+    }
+
+    .city-node::after {
+      content: "";
+      width: 30px;
+      height: 30px;
+      border-radius: inherit;
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      opacity: 0.7;
+    }
+
+    .city-node-label {
+      position: absolute;
+      top: 50%;
+      left: 140%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: 1px solid rgba(148, 163, 255, 0.4);
+      backdrop-filter: blur(12px);
+    }
+
+    .node-india   { top: 65%; left: 14%; }
+    .node-uk      { top: 22%; left: 35%; }
+    .node-me      { top: 45%; left: 80%; }
+    .node-future  { top: 12%; left: 78%; }
+
+    .city-path {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .city-path svg {
+      width: 100%;
+      height: 100%;
+      stroke-linecap: round;
+    }
+
+    /* Section headings */
+
+    .section-heading {
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-heading-line {
+      flex: 0 0 30px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(148, 163, 255, 0.6), transparent);
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    /* Journey timeline */
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 1px solid rgba(148, 163, 255, 0.35);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 20px 0 24px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -8px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.9);
+    }
+
+    .timeline-tag {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .timeline-meta span + span {
+      margin-left: 12px;
+    }
+
+    .timeline-points {
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .timeline-points li {
+      margin-bottom: 6px;
+    }
+
+    /* Skills grid */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 255, 0.3);
+      padding: 16px 16px 14px;
+      box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.8),
+        0 0 40px rgba(15, 23, 42, 0.95);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.12), transparent 55%);
+      opacity: 0.85;
+    }
+
+    .skill-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .skill-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .skill-chip {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 255, 0.5);
+      color: var(--muted);
+    }
+
+    .skill-items {
+      font-size: 13px;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+    }
+
+    .skill-items span {
+      display: inline-block;
+      margin-right: 8px;
+      margin-bottom: 5px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 255, 0.3);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Contact/footer */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 34px;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 255, 0.35);
+      padding: 20px 18px;
+      box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.9),
+        0 0 40px rgba(15, 23, 42, 0.95);
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(30, 64, 175, 0.5);
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .contact-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+    }
+
+    .contact-value {
+      text-align: right;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Reveal animation on scroll */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 960px) {
+      .section {
+        padding: 90px 6vw 60px;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual {
+        order: -1;
+        margin-bottom: 28px;
+      }
+      .nav {
+        padding-inline: 6vw;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .section {
+        padding: 82px 5vw 50px;
+      }
+      .hero-title {
+        font-size: 30px;
+      }
+      .city-core {
+        width: 220px;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Background city elements -->
+    <div class="city-grid">
+      <div class="city-grid-line h"></div>
+      <div class="city-grid-line v"></div>
+    </div>
+    <div class="city-orbit"></div>
+    <div class="city-pulse"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="nav-logo">
+        <div class="nav-logo-dot"></div>
+        <span>CITY OF PLANS</span>
+      </div>
+      <div class="nav-links">
+        <a href="#hero">Intro</a>
+        <a href="#journey">Journey</a>
+        <a href="#skills">Capabilities</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO / INTRO -->
+    <section class="section" id="hero">
+      <div class="section-inner hero">
+        <div class="hero-copy reveal">
+          <div class="hero-kicker">
+            <div class="hero-kicker-line"></div>
+            <span>Planning the city of my world</span>
+          </div>
+          <h1 class="hero-title">
+            <span>Arfaaz <span class="hero-highlight">Mujawar</span></span>
+            <span>Planning Engineer, Middle East</span>
+          </h1>
+          <p class="hero-subtitle">
+            A cinematic journey across India, the UK, and the Middle East, where schedules
+            become skylines and every critical path draws a new horizon.
+          </p>
+          <div class="hero-tags">
+            <div class="tag">EPC & Infrastructure</div>
+            <div class="tag">Multi‑Project Scheduling</div>
+            <div class="tag">EVM & S‑Curves</div>
+            <div class="tag">Waste Management Networks</div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">
+              <span>Begin the Journey</span>
+            </button>
+            <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+              <div class="btn-ghost-dot"></div>
+              <span>Connect with me</span>
+            </button>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">Experience</span>
+              <span class="meta-value">7+ years · India · UK · Middle East</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Current role</span>
+              <span class="meta-value">Planning Engineer · Envac · Riyadh</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="city-core">
+            <div class="city-core-grid"></div>
+            <div class="city-core-orbit"></div>
+
+            <!-- Path -->
+            <div class="city-path">
+              <svg viewBox="0 0 260 260" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#facc15" />
+                    <stop offset="50%" stop-color="#22d3ee" />
+                    <stop offset="100%" stop-color="#4f46e5" />
+                  </linearGradient>
+                </defs>
+                <path d="M40 170 C 72 130, 90 80, 110 60 C 140 40, 190 80, 210 120 C 230 155, 235 180, 220 200"
+                      fill="none" stroke="url(#pathGradient)" stroke-width="2" stroke-opacity="0.9" />
+                <path d="M215 110 C 230 95, 240 80, 245 65"
+                      fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 4" stroke-opacity="0.6" />
+              </svg>
+            </div>
+
+            <!-- Nodes -->
+            <div class="city-node node-india">
+              <div class="city-node-label">India · Foundations</div>
+            </div>
+            <div class="city-node node-uk">
+              <div class="city-node-label">UK · Methodology</div>
+            </div>
+            <div class="city-node node-me">
+              <div class="city-node-label">Middle East · Multi‑Project</div>
+            </div>
+            <div class="city-node node-future">
+              <div class="city-node-label">Next Skyline · Your City</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY SECTION -->
+    <section class="section" id="journey">
+      <div class="section-inner reveal">
+        <div class="section-heading">
+          <div class="section-heading-line"></div>
+          <span>World as a single city</span>
+        </div>
+        <h2 class="section-title">Journey through districts of experience</h2>
+        <p class="section-lead">
+          From early foundations in India to methodology in the UK and multi‑project leadership in the Middle East,
+          each phase appears as a new district in one connected city.
+        </p>
+
+        <div class="timeline">
+
+          <!-- Education District -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-tag">Education district · Foundations</div>
+            <div class="timeline-title">Civil engineering, management and project thinking</div>
+            <div class="timeline-meta">
+              <span>R N Shetty Polytechnic · Diploma</span>
+              <span>KLS Gogte Institute of Technology · B.Tech</span>
+              <span>University of Birmingham · PG Diploma</span>
+            </div>
+            <ul class="timeline-points">
+              <li>Built structural and construction fundamentals that became the underground metro of the city.</li>
+              <li>Developed a management mindset, connecting technical design with delivery and risk.</li>
+            </ul>
+          </div>
+
+          <!-- India Sector -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-tag">India sector · Construction grid</div>
+            <div class="timeline-title">Jr & Planning Engineer · BSR Infratech India Ltd</div>
+            <div class="timeline-meta">
+              <span>Bengaluru · 2016 – 2021</span>
+            </div>
+            <ul class="timeline-points">
+              <li>Tracked daily site progress, prepared 3‑week and 3‑month look‑ahead plans, and kept the street‑level work in sync with the master map.</li>
+              <li>Supported planning, scheduling and reporting, maintaining risk registers and productivity insights across multiple work fronts.</li>
+            </ul>
+          </div>
+
+          <!-- UK District -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-tag">UK district · Methodology hub</div>
+            <div class="timeline-title">Advanced project management & research</div>
+            <div class="timeline-meta">
+              <span>Birmingham · 2021 – 2024</span>
+              <span>PRINCE2 · PMP · BIM</span>
+            </div>
+            <ul class="timeline-points">
+              <li>Refined project control through PRINCE2, PMP and BIM, turning intuition into structured frameworks and repeatable methods.</li>
+              <li>Worked on themes including Net Zero transport, integrating technology, data and strategy into infrastructure planning.</li>
+            </ul>
+          </div>
+
+          <!-- Middle East Skyline -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-tag">Middle East skyline · Control room</div>
+            <div class="timeline-title">Planning Engineer · Envac</div>
+            <div class="timeline-meta">
+              <span>Riyadh, KSA · 2024 – Present</span>
+              <span>Saudi Arabia · UAE · Qatar</span>
+            </div>
+            <ul class="timeline-points">
+              <li>Lead planning and scheduling for large‑scale infrastructure and waste management projects (SAR 20M–50M), orchestrating multi‑city timelines as one network.</li>
+              <li>Prepare baseline programmes, resource‑loaded schedules and forecasts in Primavera P6, aligning with contract strategy and business objectives.</li>
+              <li>Produce executive‑level reports, S‑curves, EVM dashboards and cash‑flow projections to support critical decisions.</li>
+              <li>Coordinate with multidisciplinary teams and manage EOT claims, recovery schedules and delay analysis compliant with FIDIC standards.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section" id="skills">
+      <div class="section-inner reveal">
+        <div class="section-heading">
+          <div class="section-heading-line"></div>
+          <span>Systems that power the city</span>
+        </div>
+        <h2 class="section-title">Capabilities · Tools · Frameworks</h2>
+        <p class="section-lead">
+          Behind each skyline is a control layer of tools and methods – from Primavera and Power BI to PRINCE2 and BIM – turning risk, time and resources into a synchronized network.
+        </p>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-title">Planning & scheduling</div>
+              <div class="skill-chip">Core layer</div>
+            </div>
+            <div class="skill-items">
+              <span>Primavera P6</span>
+              <span>MS Project</span>
+              <span>Multi‑project control</span>
+              <span>Critical path analysis</span>
+              <span>Look‑ahead schedules (L1–L4)</span>
+              <span>Risk registers</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-title">Data & performance</div>
+              <div class="skill-chip">Insight</div>
+            </div>
+            <div class="skill-items">
+              <span>S‑curves & EVA</span>
+              <span>Earned Value Management</span>
+              <span>Progress dashboards</span>
+              <span>Power BI</span>
+              <span>Excel reporting</span>
+              <span>Cash‑flow projections</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-title">Design & coordination</div>
+              <div class="skill-chip">Spatial</div>
+            </div>
+            <div class="skill-items">
+              <span>AutoCAD</span>
+              <span>Civil 3D</span>
+              <span>Revit Architecture</span>
+              <span>Navisworks Manage</span>
+              <span>BIM processes</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-title">Standards & leadership</div>
+              <div class="skill-chip">Governance</div>
+            </div>
+            <div class="skill-items">
+              <span>PRINCE2 Foundation & Practitioner</span>
+              <span>Project Management Professional (PMP)</span>
+              <span>Change management</span>
+              <span>SMSTS · ISO 45001:2018</span>
+              <span>Team coordination (10+)</span>
+              <span>Client & stakeholder interface</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / NEXT SKYLINE -->
+    <section class="section" id="contact">
+      <div class="section-inner reveal">
+        <div class="section-heading">
+          <div class="section-heading-line"></div>
+          <span>Next skyline</span>
+        </div>
+        <h2 class="section-title">Let’s plan your city</h2>
+        <p class="section-lead">
+          New infrastructure, new risk, new timelines – the map keeps expanding. If you are designing the next network, high‑rise or system, this is where our paths can intersect.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-row">
+              <div class="contact-label">Name</div>
+              <div class="contact-value">Arfaaz Mujawar</div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Role</div>
+              <div class="contact-value">Planning Engineer · Middle East</div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Riyadh, Saudi Arabia · Ready to relocate</div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Email</div>
+              <div class="contact-value"><a href="mailto:arfaazmujawar325@gmail.com">arfaazmujawar325@gmail.com</a></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Phone</div>
+              <div class="contact-value"><a href="tel:+966559313954">+966 559 313 954</a></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value"><a href="https://www.linkedin.com/in/arfaaz-mujawar-230757a9/" target="_blank" rel="noreferrer">/arfaaz-mujawar-230757a9</a></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Portfolio</div>
+              <div class="contact-value"><a href="https://arfaaz-mujawar-7jvndzn.gamma.site/" target="_blank" rel="noreferrer">arfaaz‑mujawar.gamma.site</a></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="footer-note">
+              Spoken languages: English (C2, IELTS 7), Marathi, Gujarati, Hindi, Kannada, Arabic.  
+              Sectors: EPC, infrastructure, waste management, residential construction.
+            </p>
+            <p class="footer-note">
+              This portfolio is designed as a moving city map – ideal as a standalone site or embedded hero experience for recruiters and clients.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
